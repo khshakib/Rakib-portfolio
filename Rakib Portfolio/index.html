@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adnan Rakib — Video Editor & AI Content Creator</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+
+:root{
+  --bg:#080008;
+  --bg2:#0D000C;
+  --card:#130010;
+  --pink:#FF2D8B;
+  --pink2:#FF6DB3;
+  --purple:#C56BFF;
+  --grad:linear-gradient(135deg,#FF2D8B 0%,#FF6DB3 50%,#C56BFF 100%);
+  --grad2:linear-gradient(135deg,#C56BFF 0%,#FF2D8B 100%);
+  --white:#FFF0F8;
+  --muted:#7A3D60;
+  --border:rgba(255,45,139,0.14);
+  --border2:rgba(255,45,139,0.32);
+}
+
+html{scroll-behavior:smooth;}
+body{
+  background:var(--bg);
+  color:var(--white);
+  font-family:'Inter',sans-serif;
+  font-size:15px;line-height:1.7;
+  overflow-x:hidden;
+}
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-track{background:var(--bg);}
+::-webkit-scrollbar-thumb{background:var(--pink3,#C4006A);border-radius:4px;}
+
+/* BG GRID */
+.bg-grid{
+  position:fixed;top:0;left:0;width:100%;height:100%;
+  background-image:linear-gradient(rgba(255,45,139,0.03) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(197,107,255,0.03) 1px,transparent 1px);
+  background-size:60px 60px;
+  pointer-events:none;z-index:0;
+  animation:gridPulse 8s ease-in-out infinite;
+}
+@keyframes gridPulse{0%,100%{opacity:0.5;}50%{opacity:1;}}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:18px 48px;
+  background:rgba(8,0,8,0.88);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+}
+.nav-logo{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:18px;font-weight:800;color:#fff;letter-spacing:-0.5px;
+}
+.nav-logo span{background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.nav-links{display:flex;gap:32px;}
+.nav-links a{
+  color:var(--muted);font-size:13px;font-weight:500;
+  text-decoration:none;letter-spacing:0.3px;transition:color 0.2s;
+}
+.nav-links a:hover{color:var(--pink2);}
+.nav-cta{
+  background:#000;color:#fff;
+  font-family:'Space Grotesk',sans-serif;
+  font-size:13px;font-weight:700;
+  padding:10px 22px;border-radius:8px;
+  text-decoration:none;letter-spacing:0.3px;
+  border:1.5px solid rgba(255,45,139,0.4);
+  transition:border-color 0.2s,box-shadow 0.2s;
+  box-shadow:0 0 16px rgba(255,45,139,0.15);
+}
+.nav-cta:hover{border-color:var(--pink);box-shadow:0 0 28px rgba(255,45,139,0.35);}
+
+/* HERO */
+.hero{
+  position:relative;z-index:1;
+  min-height:100vh;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  text-align:center;
+  padding:120px 40px 80px;
+}
+.hero-glow{
+  position:absolute;top:50%;left:50%;
+  transform:translate(-50%,-60%);
+  width:900px;height:900px;
+  background:radial-gradient(circle,rgba(255,45,139,0.09) 0%,rgba(197,107,255,0.05) 40%,transparent 70%);
+  pointer-events:none;
+  animation:glowPulse 5s ease-in-out infinite;
+}
+@keyframes glowPulse{0%,100%{opacity:0.7;transform:translate(-50%,-60%) scale(1);}50%{opacity:1;transform:translate(-50%,-60%) scale(1.06);}}
+
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(255,45,139,0.07);
+  border:1px solid var(--border2);
+  font-family:'Space Grotesk',sans-serif;
+  font-size:11px;font-weight:700;
+  letter-spacing:2.5px;text-transform:uppercase;
+  padding:8px 20px;border-radius:100px;
+  margin-bottom:32px;
+  background-clip:padding-box;
+  color:var(--pink2);
+  animation:fadeDown 0.8s ease both;
+}
+.badge-dot{width:6px;height:6px;border-radius:50%;background:var(--pink);animation:blink 1.5s infinite;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:0.2;}}
+
+.hero h1{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:clamp(52px,9vw,100px);
+  font-weight:800;letter-spacing:-3px;line-height:0.95;
+  color:#fff;margin-bottom:12px;
+  animation:fadeDown 0.9s 0.1s ease both;
+}
+.hero h1 .name-grad{
+  background:var(--grad);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 0 40px rgba(255,45,139,0.35));
+}
+.hero-role{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:clamp(14px,2vw,18px);
+  color:var(--muted);font-weight:400;
+  letter-spacing:1px;margin-bottom:40px;
+  animation:fadeDown 1s 0.2s ease both;
+}
+.hero-pills{
+  display:flex;flex-wrap:wrap;justify-content:center;gap:10px;
+  margin-bottom:52px;
+  animation:fadeDown 1s 0.3s ease both;
+}
+.pill{
+  background:rgba(255,255,255,0.03);
+  border:1px solid rgba(255,255,255,0.08);
+  color:rgba(255,240,248,0.6);
+  font-size:12px;font-weight:500;
+  padding:7px 16px;border-radius:8px;
+  transition:border-color 0.2s,color 0.2s;
+}
+.pill:hover{border-color:var(--border2);color:var(--pink2);}
+.pill.pink-pill{
+  background:rgba(255,45,139,0.07);
+  border-color:var(--border2);
+  color:var(--pink2);
+}
+
+/* BUTTONS — black style */
+.hero-buttons{
+  display:flex;gap:14px;flex-wrap:wrap;justify-content:center;
+  margin-bottom:72px;
+  animation:fadeDown 1s 0.4s ease both;
+}
+.btn-primary{
+  background:#000;color:#fff;
+  font-family:'Space Grotesk',sans-serif;
+  font-size:15px;font-weight:800;
+  padding:16px 36px;border-radius:10px;
+  text-decoration:none;letter-spacing:0.3px;
+  border:1.5px solid rgba(255,45,139,0.5);
+  box-shadow:0 0 28px rgba(255,45,139,0.2),inset 0 0 0 0 var(--pink);
+  transition:transform 0.15s,box-shadow 0.2s,border-color 0.2s;
+  display:inline-flex;align-items:center;gap:8px;
+  position:relative;overflow:hidden;
+}
+.btn-primary::before{
+  content:'';position:absolute;inset:0;
+  background:var(--grad);opacity:0;
+  transition:opacity 0.2s;
+}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 0 48px rgba(255,45,139,0.4);border-color:var(--pink);}
+.btn-primary:hover::before{opacity:0.12;}
+.btn-primary span{position:relative;z-index:1;}
+
+.btn-outline{
+  background:#000;color:#fff;
+  font-family:'Space Grotesk',sans-serif;
+  font-size:15px;font-weight:700;
+  padding:16px 36px;border-radius:10px;
+  border:1.5px solid rgba(255,255,255,0.12);
+  text-decoration:none;letter-spacing:0.3px;
+  transition:border-color 0.2s,color 0.2s,box-shadow 0.2s;
+  display:inline-flex;align-items:center;gap:8px;
+}
+.btn-outline:hover{border-color:var(--pink2);color:var(--pink2);box-shadow:0 0 24px rgba(255,109,179,0.15);}
+
+/* STATS */
+.stats-bar{
+  display:flex;align-items:center;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:16px;overflow:hidden;
+  animation:fadeDown 1s 0.5s ease both;
+}
+.stat-item{
+  padding:22px 40px;text-align:center;
+  border-right:1px solid var(--border);flex:1;
+}
+.stat-item:last-child{border-right:none;}
+.stat-num{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:28px;font-weight:800;
+  background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  display:block;line-height:1;margin-bottom:5px;
+}
+.stat-label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1.5px;}
+
+@keyframes fadeDown{from{opacity:0;transform:translateY(-20px);}to{opacity:1;transform:translateY(0);}}
+
+/* SECTION */
+.section{
+  position:relative;z-index:1;
+  max-width:1140px;margin:0 auto;
+  padding:96px 40px;
+}
+.section-eyebrow{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:11px;font-weight:700;
+  letter-spacing:3px;text-transform:uppercase;
+  background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  margin-bottom:14px;
+  display:flex;align-items:center;gap:12px;
+}
+.section-eyebrow::before{content:'';width:24px;height:2px;background:var(--grad);flex-shrink:0;}
+.section-title{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:clamp(30px,4.5vw,48px);
+  font-weight:800;color:#fff;
+  letter-spacing:-1px;line-height:1.1;
+  margin-bottom:56px;
+}
+.section-title span{
+  background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+
+/* SERVICES */
+.services-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+  gap:20px;
+}
+.service-card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:18px;padding:32px;
+  position:relative;overflow:hidden;
+  transition:transform 0.25s,border-color 0.25s,box-shadow 0.25s;
+}
+.service-card::before{
+  content:'';position:absolute;
+  top:0;left:0;right:0;height:2px;
+  background:var(--grad);
+  opacity:0;transition:opacity 0.25s;
+}
+.service-card:hover{
+  transform:translateY(-4px);
+  border-color:var(--border2);
+  box-shadow:0 20px 60px rgba(255,45,139,0.08);
+}
+.service-card:hover::before{opacity:1;}
+.svc-icon{
+  width:52px;height:52px;border-radius:14px;
+  background:rgba(255,45,139,0.07);
+  border:1px solid var(--border2);
+  display:flex;align-items:center;justify-content:center;
+  font-size:24px;margin-bottom:20px;
+}
+.svc-name{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:18px;font-weight:700;color:#fff;margin-bottom:10px;
+}
+.svc-desc{font-size:13.5px;color:var(--muted);line-height:1.7;}
+.svc-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px;}
+.stag{
+  font-size:11px;font-weight:600;padding:4px 12px;
+  border-radius:6px;
+  background:rgba(255,45,139,0.06);
+  border:1px solid rgba(255,45,139,0.14);
+  color:rgba(255,109,179,0.8);
+}
+
+/* DEMO */
+.demo-bg{
+  position:relative;z-index:1;
+  background:var(--bg2);
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+}
+.demo-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(340px,1fr));
+  gap:24px;
+}
+.video-card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:18px;overflow:hidden;
+  transition:border-color 0.25s,box-shadow 0.25s;
+}
+.video-card:hover{border-color:var(--border2);box-shadow:0 0 40px rgba(255,45,139,0.08);}
+.video-wrapper{position:relative;padding-top:56.25%;background:#000;}
+.video-wrapper iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:none;}
+.video-meta{padding:22px 24px;}
+.video-chip{
+  display:inline-block;font-size:10px;font-weight:700;
+  letter-spacing:2px;text-transform:uppercase;
+  background:rgba(255,45,139,0.08);border:1px solid var(--border2);
+  padding:4px 12px;border-radius:6px;margin-bottom:12px;
+  background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  border-image:var(--grad) 1;
+  color:var(--pink2);
+}
+.video-title{font-family:'Space Grotesk',sans-serif;font-size:16px;font-weight:700;color:#fff;margin-bottom:6px;}
+.video-desc{font-size:13px;color:var(--muted);line-height:1.6;}
+.placeholder-card{
+  background:var(--card);
+  border:2px dashed rgba(255,45,139,0.12);
+  border-radius:18px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:64px 32px;gap:14px;text-align:center;min-height:300px;
+}
+.placeholder-icon{font-size:40px;opacity:0.2;}
+.placeholder-title{font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:600;color:var(--muted);}
+.placeholder-sub{font-size:12px;color:rgba(122,61,96,0.6);}
+
+/* TOOLS */
+.tools-wrap{display:flex;flex-direction:column;gap:40px;}
+.tool-group-label{
+  font-size:11px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;
+  color:rgba(255,45,139,0.4);margin-bottom:14px;
+}
+.tools-row{display:flex;flex-wrap:wrap;gap:10px;}
+.tool-chip{
+  background:#000;
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:12px 20px;
+  font-family:'Space Grotesk',sans-serif;
+  font-size:13px;font-weight:600;color:var(--white);
+  display:flex;align-items:center;gap:10px;
+  transition:border-color 0.2s,transform 0.2s,box-shadow 0.2s;
+  cursor:default;
+}
+.tool-chip:hover{border-color:var(--border2);transform:translateY(-1px);box-shadow:0 4px 20px rgba(255,45,139,0.1);}
+.tdot{width:7px;height:7px;border-radius:50%;flex-shrink:0;}
+.tdot.p{background:var(--pink);}
+.tdot.pu{background:var(--purple);}
+.tdot.gold{background:#FFB300;}
+.tdot.blue{background:#60A5FA;}
+
+/* WHY */
+.why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;}
+.why-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:16px;padding:28px;
+  transition:border-color 0.2s,transform 0.2s;
+}
+.why-card:hover{border-color:var(--border2);transform:translateY(-2px);}
+.why-num{
+  font-family:'Space Grotesk',sans-serif;font-size:42px;font-weight:800;
+  background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  opacity:0.2;line-height:1;margin-bottom:14px;
+}
+.why-title{font-family:'Space Grotesk',sans-serif;font-size:16px;font-weight:700;color:#fff;margin-bottom:8px;}
+.why-body{font-size:13.5px;color:var(--muted);line-height:1.65;}
+
+/* CONTACT SECTION */
+.contact-section{
+  position:relative;z-index:1;
+  background:var(--bg2);
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+}
+.contact-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:48px;align-items:start;
+}
+@media(max-width:700px){.contact-grid{grid-template-columns:1fr;}}
+.contact-info-title{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:clamp(26px,3.5vw,38px);
+  font-weight:800;color:#fff;
+  letter-spacing:-0.5px;line-height:1.15;
+  margin-bottom:16px;
+}
+.contact-info-title span{
+  background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.contact-sub{font-size:15px;color:var(--muted);margin-bottom:36px;line-height:1.7;}
+.contact-items{display:flex;flex-direction:column;gap:16px;}
+.contact-item{
+  display:flex;align-items:center;gap:16px;
+  background:#000;border:1px solid var(--border);
+  border-radius:12px;padding:18px 22px;
+  transition:border-color 0.2s;
+}
+.contact-item:hover{border-color:var(--border2);}
+.contact-item-icon{
+  width:42px;height:42px;border-radius:10px;
+  background:rgba(255,45,139,0.08);
+  border:1px solid var(--border2);
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;flex-shrink:0;
+}
+.contact-item-label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:4px;}
+.contact-item-value{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:15px;font-weight:600;color:#fff;
+}
+.contact-item-value a{color:#fff;text-decoration:none;transition:color 0.2s;}
+.contact-item-value a:hover{color:var(--pink2);}
+
+.contact-form-side{
+  background:#000;border:1px solid var(--border);
+  border-radius:18px;padding:36px;
+}
+.contact-form-title{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:20px;font-weight:700;color:#fff;margin-bottom:24px;
+}
+.form-row{display:flex;flex-direction:column;gap:14px;}
+.form-field{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:10px;padding:14px 18px;
+  font-family:'Inter',sans-serif;font-size:14px;
+  color:var(--white);width:100%;outline:none;
+  transition:border-color 0.2s;
+}
+.form-field::placeholder{color:var(--muted);}
+.form-field:focus{border-color:var(--border2);}
+textarea.form-field{resize:vertical;min-height:100px;}
+.btn-send{
+  width:100%;background:#000;color:#fff;
+  font-family:'Space Grotesk',sans-serif;
+  font-size:15px;font-weight:800;
+  padding:16px;border-radius:10px;
+  border:1.5px solid rgba(255,45,139,0.45);
+  cursor:pointer;margin-top:6px;
+  box-shadow:0 0 24px rgba(255,45,139,0.15);
+  transition:border-color 0.2s,box-shadow 0.2s,transform 0.15s;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  position:relative;overflow:hidden;
+}
+.btn-send:hover{
+  border-color:var(--pink);
+  box-shadow:0 0 40px rgba(255,45,139,0.35);
+  transform:translateY(-1px);
+}
+
+/* FOOTER */
+footer{
+  position:relative;z-index:1;
+  background:var(--bg2);
+  border-top:1px solid var(--border);
+  text-align:center;padding:80px 40px 60px;
+}
+.footer-glow{
+  position:absolute;bottom:0;left:50%;transform:translateX(-50%);
+  width:700px;height:300px;
+  background:radial-gradient(ellipse at bottom,rgba(255,45,139,0.07) 0%,transparent 70%);
+  pointer-events:none;
+}
+.footer-cta{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:clamp(26px,4vw,48px);
+  font-weight:800;color:#fff;
+  letter-spacing:-1px;margin-bottom:16px;
+}
+.footer-cta span{background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.footer-sub{color:var(--muted);font-size:15px;margin-bottom:40px;}
+.footer-buttons{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-bottom:40px;}
+.footer-links{display:flex;justify-content:center;gap:28px;flex-wrap:wrap;margin-bottom:40px;}
+.footer-link{
+  color:var(--muted);text-decoration:none;font-size:13px;font-weight:500;
+  display:flex;align-items:center;gap:7px;transition:color 0.2s;
+}
+.footer-link:hover{color:var(--pink2);}
+.fldot{width:5px;height:5px;border-radius:50%;background:var(--pink);}
+.footer-copy{font-size:12px;color:rgba(122,61,96,0.4);}
+
+hr.divider{border:none;border-top:1px solid var(--border);}
+.fade-in{opacity:0;transform:translateY(30px);transition:opacity 0.7s ease,transform 0.7s ease;}
+.fade-in.visible{opacity:1;transform:translateY(0);}
+
+@media(max-width:768px){
+  nav{padding:16px 20px;}.nav-links{display:none;}
+  .hero{padding:100px 20px 60px;}
+  .stats-bar{flex-direction:column;}
+  .stat-item{border-right:none;border-bottom:1px solid var(--border);}
+  .stat-item:last-child{border-bottom:none;}
+  .section{padding:64px 20px;}
+  footer{padding:60px 20px 40px;}
+}
+</style>
+</head>
+<body>
+<div class="bg-grid"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Adnan <span>Rakib</span></div>
+  <div class="nav-links">
+    <a href="#services">Services</a>
+    <a href="#demo">Demo Work</a>
+    <a href="#tools">Tools</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <a href="#contact" class="nav-cta">Hire Me ↗</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-badge"><span class="badge-dot"></span>Available for Projects</div>
+  <h1>Adnan<br><span class="name-grad">Rakib</span></h1>
+  <p class="hero-role">Video Editor &nbsp;·&nbsp; AI Content Creator &nbsp;·&nbsp; Brand Marketing &nbsp;·&nbsp; Bangladesh</p>
+  <div class="hero-pills">
+    <span class="pill pink-pill">CapCut Expert</span>
+    <span class="pill pink-pill">Google Veo 3</span>
+    <span class="pill pink-pill">AI Brand Videos</span>
+    <span class="pill pink-pill">3D Animation</span>
+    <span class="pill">Adobe Photoshop</span>
+    <span class="pill">Canva Pro</span>
+    <span class="pill">AI Image Generation</span>
+    <span class="pill">ElevenLabs</span>
+  </div>
+  <div class="hero-buttons">
+    <a href="https://drive.google.com/file/d/1RPZoAlqIi8fuABgGGlpUk_qhKeXrajnY/view?usp=sharing" target="_blank" class="btn-primary"><span>▶&nbsp; Watch My Work</span></a>
+    <a href="#contact" class="btn-outline">Get In Touch →</a>
+  </div>
+  <div class="stats-bar">
+    <div class="stat-item"><span class="stat-num">14K+</span><span class="stat-label">TikTok Followers</span></div>
+    <div class="stat-item"><span class="stat-num">3+</span><span class="stat-label">Active Channels</span></div>
+    <div class="stat-item"><span class="stat-num">Veo 3</span><span class="stat-label">AI Video Tools</span></div>
+    <div class="stat-item"><span class="stat-num">100%</span><span class="stat-label">AI-Powered Workflow</span></div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- SERVICES -->
+<section class="section" id="services">
+  <p class="section-eyebrow">What I Do</p>
+  <h2 class="section-title">Core <span>Services</span></h2>
+  <div class="services-grid fade-in">
+    <div class="service-card">
+      <div class="svc-icon">🎬</div>
+      <div class="svc-name">Advanced CapCut Editing</div>
+      <div class="svc-desc">Professional short-form content editing built for TikTok, YouTube Shorts & Reels. Every cut engineered for maximum retention and virality.</div>
+      <div class="svc-tags"><span class="stag">Hook Design</span><span class="stag">Silence Removal</span><span class="stag">Captions</span><span class="stag">B-roll</span><span class="stag">Sound Design</span></div>
+    </div>
+    <div class="service-card">
+      <div class="svc-icon">🤖</div>
+      <div class="svc-name">AI Video & Brand Marketing</div>
+      <div class="svc-desc">End-to-end AI video production — Veo 3 prompt engineering to ElevenLabs voiceover and final edit. Cinematic brand videos without a camera.</div>
+      <div class="svc-tags"><span class="stag">Veo 3</span><span class="stag">ElevenLabs</span><span class="stag">Brand Campaigns</span><span class="stag">Product Showcase</span></div>
+    </div>
+    <div class="service-card">
+      <div class="svc-icon">🌀</div>
+      <div class="svc-name">3D Animation & AI Images</div>
+      <div class="svc-desc">Advanced prompt engineering for 3D animation, product visualization, logo animations and photorealistic AI image generation with consistent characters.</div>
+      <div class="svc-tags"><span class="stag">3D Prompts</span><span class="stag">Product Viz</span><span class="stag">Motion Graphics</span><span class="stag">Midjourney</span></div>
+    </div>
+    <div class="service-card">
+      <div class="svc-icon">📱</div>
+      <div class="svc-name">Social Media Growth</div>
+      <div class="svc-desc">TikTok algorithm optimization, podcast clip selection, cross-platform content repurposing and data-driven strategy for real follower growth.</div>
+      <div class="svc-tags"><span class="stag">TikTok SEO</span><span class="stag">Clip Strategy</span><span class="stag">YouTube</span><span class="stag">Facebook</span></div>
+    </div>
+    <div class="service-card">
+      <div class="svc-icon">🎨</div>
+      <div class="svc-name">Adobe Photoshop Design</div>
+      <div class="svc-desc">Thumbnail design, photo manipulation, brand asset creation and color grading for YouTube, TikTok and Facebook content that stops the scroll.</div>
+      <div class="svc-tags"><span class="stag">Thumbnails</span><span class="stag">Color Grading</span><span class="stag">Brand Assets</span><span class="stag">Retouching</span></div>
+    </div>
+    <div class="service-card">
+      <div class="svc-icon">✏️</div>
+      <div class="svc-name">Canva Pro & Graphic Design</div>
+      <div class="svc-desc">Professional social media design, brand kit setup, media kits and animated graphics maintaining consistent brand identity across all platforms.</div>
+      <div class="svc-tags"><span class="stag">Brand Kit</span><span class="stag">Media Kit</span><span class="stag">Templates</span><span class="stag">Animated Graphics</span></div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- DEMO WORK -->
+<section class="demo-bg" id="demo">
+  <div class="section">
+    <p class="section-eyebrow">Demo Work</p>
+    <h2 class="section-title">My Work <span>Samples</span></h2>
+    <div class="demo-grid fade-in">
+      <div class="video-card">
+        <div class="video-wrapper">
+          <iframe src="https://drive.google.com/file/d/1RdBZW8_xYaNEMecUmxYmiD4YSyrcVo4Q/preview" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe>
+        </div>
+        <div class="video-meta">
+          <span class="video-chip">Video Edit</span>
+          <div class="video-title">Drive Video Edit</div>
+          <div class="video-desc">Professional video editing showcasing advanced CapCut workflow — hook, captions, sound design & B-roll integration.</div>
+        </div>
+      </div>
+      <div class="video-card">
+        <div class="video-wrapper">
+          <iframe src="https://drive.google.com/file/d/1xeDORz1Mz0KCipcYWm-lpIrSaHTFnKYc/preview" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe>
+        </div>
+        <div class="video-meta">
+          <span class="video-chip">Horror History</span>
+          <div class="video-title">Horror History</div>
+          <div class="video-desc">Cinematic horror history content with immersive storytelling, sound design and visual effects.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- TOOLS -->
+<section class="section" id="tools">
+  <p class="section-eyebrow">Tech Stack</p>
+  <h2 class="section-title">Tools I <span>Master</span></h2>
+  <div class="tools-wrap fade-in">
+    <div>
+      <div class="tool-group-label">Video Editing</div>
+      <div class="tools-row">
+        <div class="tool-chip"><span class="tdot p"></span>CapCut Desktop</div>
+        <div class="tool-chip"><span class="tdot p"></span>Adobe Premiere Pro</div>
+        <div class="tool-chip"><span class="tdot p"></span>DaVinci Resolve</div>
+        <div class="tool-chip"><span class="tdot p"></span>After Effects</div>
+        <div class="tool-chip"><span class="tdot p"></span>Final Cut Pro</div>
+      </div>
+    </div>
+    <div>
+      <div class="tool-group-label">AI Video Generation</div>
+      <div class="tools-row">
+        <div class="tool-chip"><span class="tdot gold"></span>Google Veo 3</div>
+        <div class="tool-chip"><span class="tdot gold"></span>ElevenLabs</div>
+        <div class="tool-chip"><span class="tdot gold"></span>RunwayML</div>
+        <div class="tool-chip"><span class="tdot gold"></span>Sora / Kling AI</div>
+        <div class="tool-chip"><span class="tdot gold"></span>Pika Labs</div>
+      </div>
+    </div>
+    <div>
+      <div class="tool-group-label">Design & AI Images</div>
+      <div class="tools-row">
+        <div class="tool-chip"><span class="tdot pu"></span>Adobe Photoshop</div>
+        <div class="tool-chip"><span class="tdot pu"></span>Canva Pro</div>
+        <div class="tool-chip"><span class="tdot pu"></span>Midjourney</div>
+        <div class="tool-chip"><span class="tdot pu"></span>DALL-E / Flux</div>
+        <div class="tool-chip"><span class="tdot pu"></span>Adobe Firefly</div>
+      </div>
+    </div>
+    <div>
+      <div class="tool-group-label">Platforms</div>
+      <div class="tools-row">
+        <div class="tool-chip"><span class="tdot blue"></span>TikTok @thepodscene_</div>
+        <div class="tool-chip"><span class="tdot blue"></span>YouTube</div>
+        <div class="tool-chip"><span class="tdot blue"></span>Facebook</div>
+        <div class="tool-chip"><span class="tdot blue"></span>Instagram Reels</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- WHY ME -->
+<section class="section">
+  <p class="section-eyebrow">Why Choose Me</p>
+  <h2 class="section-title">The Adnan Rakib <span>Advantage</span></h2>
+  <div class="why-grid fade-in">
+    <div class="why-card">
+      <div class="why-num">01</div>
+      <div class="why-title">Algorithm-First Editing</div>
+      <div class="why-body">Every cut, caption, and hook is engineered around platform algorithms and viewer retention patterns — not just aesthetics.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-num">02</div>
+      <div class="why-title">Full AI Workflow</div>
+      <div class="why-body">Veo 3, ElevenLabs, Midjourney — cutting-edge AI tools delivering cinematic-quality brand content at a fraction of traditional cost.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-num">03</div>
+      <div class="why-title">Proven Growth</div>
+      <div class="why-body">Grew @thepodscene_ to 14K+ followers applying data-driven clip strategy and iterating based on real performance metrics.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-num">04</div>
+      <div class="why-title">End-to-End Production</div>
+      <div class="why-body">From script and AI prompts to final export — full pipeline handled so you don't manage multiple freelancers.</div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="section">
+    <p class="section-eyebrow">Get In Touch</p>
+    <h2 class="section-title">Hire <span>Me</span></h2>
+    <div class="contact-grid fade-in">
+
+      <div>
+        <div class="contact-info-title">Let's create something <span>scroll-stopping</span> together.</div>
+        <p class="contact-sub">Open for freelance projects, brand video production, and long-term collaborations. Reach out anytime!</p>
+        <div class="contact-items">
+          <div class="contact-item">
+            <div class="contact-item-icon">✉️</div>
+            <div>
+              <div class="contact-item-label">Email</div>
+              <div class="contact-item-value"><a href="mailto:adnanrakib550@gmail.com">adnanrakib550@gmail.com</a></div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">📱</div>
+            <div>
+              <div class="contact-item-label">Mobile / WhatsApp</div>
+              <div class="contact-item-value"><a href="tel:+8801830402539">+880 1830-402539</a></div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">🎬</div>
+            <div>
+              <div class="contact-item-label">TikTok</div>
+              <div class="contact-item-value"><a href="https://www.tiktok.com/@thepodscene_" target="_blank">@thepodscene_</a></div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">📁</div>
+            <div>
+              <div class="contact-item-label">Demo Work</div>
+              <div class="contact-item-value"><a href="https://drive.google.com/drive/folders/1tsaYMuJntdJA23xmkHn_50qH0XnJds5k" target="_blank">View on Google Drive →</a></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-form-side">
+        <div class="contact-form-title">Send a Message</div>
+        <div class="form-row">
+          <input type="text" class="form-field" placeholder="Your Name">
+          <input type="email" class="form-field" placeholder="Your Email">
+          <input type="text" class="form-field" placeholder="Project Type (Brand Video, Editing, etc.)">
+          <textarea class="form-field" placeholder="Tell me about your project..."></textarea>
+          <button class="btn-send" onclick="window.location.href='mailto:adnanrakib550@gmail.com'">✉&nbsp; Send Message</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-glow"></div>
+  <div class="footer-cta">Ready to go <span>viral?</span></div>
+  <p class="footer-sub">Video Editor · AI Content Creator · Bangladesh</p>
+  <div class="footer-buttons">
+    <a href="mailto:adnanrakib550@gmail.com" class="btn-primary"><span>✉&nbsp; Email Me</span></a>
+    <a href="https://drive.google.com/drive/folders/1tsaYMuJntdJA23xmkHn_50qH0XnJds5k" target="_blank" class="btn-outline">View Demo Work →</a>
+  </div>
+  <div class="footer-links">
+    <a href="https://www.tiktok.com/@thepodscene_" class="footer-link" target="_blank"><span class="fldot"></span>TikTok</a>
+    <a href="mailto:adnanrakib550@gmail.com" class="footer-link"><span class="fldot"></span>adnanrakib550@gmail.com</a>
+    <a href="tel:+8801830402539" class="footer-link"><span class="fldot"></span>+880 1830-402539</a>
+  </div>
+  <p class="footer-copy">© 2025 Adnan Rakib · All rights reserved</p>
+</footer>
+
+<script>
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
